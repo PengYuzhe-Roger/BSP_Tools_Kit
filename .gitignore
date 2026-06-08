@@ -1,0 +1,18 @@
+# ---- perfetto trace output ----
+perfetto_capture/traces/
+perfetto_capture/tmp_perfetto_cfg_*.pbtx
+/tmp/perfetto_cfg_*.pbtx
+
+# ---- editors / OS ----
+.DS_Store
+.vscode/
+.trae/
+.idea/
+*.swp
+*~
+
+# ---- python ----
+__pycache__/
+*.pyc
+*.pyo
+.venv/

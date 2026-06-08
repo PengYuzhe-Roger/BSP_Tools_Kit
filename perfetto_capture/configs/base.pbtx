@@ -1,0 +1,80 @@
+buffers { size_kb: 65536 }
+buffers { size_kb: 8192 }
+
+data_sources {
+  config {
+    name: "linux.ftrace"
+    ftrace_config {
+      atrace_categories: "sched"
+      atrace_categories: "freq"
+      atrace_categories: "idle"
+      atrace_categories: "disk"
+      atrace_categories: "io"
+      atrace_categories: "irq"
+      atrace_categories: "binder_driver"
+      atrace_categories: "binder_lock"
+      atrace_categories: "memory"
+      atrace_categories: "pagecache"
+      atrace_categories: "thermal"
+      atrace_categories: "workq"
+      atrace_categories: "load"
+      atrace_categories: "sync"
+
+      ftrace_events: "sched/sched_switch"
+      ftrace_events: "sched/sched_wakeup"
+      ftrace_events: "sched/sched_wakeup_new"
+      ftrace_events: "sched/sched_blocked_reason"
+      ftrace_events: "sched/sched_cpu_hotplug"
+      ftrace_events: "sched/sched_process_exec"
+      ftrace_events: "sched/sched_process_fork"
+      ftrace_events: "sched/sched_process_exit"
+
+      ftrace_events: "cpufreq_interactive/cpu_frequency"
+      ftrace_events: "cpufreq_interactive/cpu_idle"
+
+      ftrace_events: "binder/binder_transaction"
+      ftrace_events: "binder/binder_transaction_received"
+      ftrace_events: "binder/binder_alloc_new_buf"
+      ftrace_events: "binder/binder_lock"
+      ftrace_events: "binder/binder_unlock"
+
+      ftrace_events: "block/block_rq_issue"
+      ftrace_events: "block/block_rq_complete"
+
+      ftrace_events: "ext4/ext4_ext_writepage"
+      ftrace_events: "f2fs/f2fs_write_begin"
+
+      ftrace_events: "thermal/thermal_zone_temperature"
+      ftrace_events: "devfreq/devfreq_transition"
+
+      symbolize_ksyms: true
+    }
+  }
+}
+
+data_sources {
+  config {
+    name: "linux.process_stats"
+    process_stats_config {
+    }
+  }
+}
+
+data_sources {
+  config {
+    name: "linux.sys_stats"
+    sys_stats_config {
+    }
+  }
+}
+
+data_sources {
+  config {
+    name: "android.log"
+    android_log_config {
+    }
+  }
+}
+
+write_into_file: true
+duration_ms: 10000
